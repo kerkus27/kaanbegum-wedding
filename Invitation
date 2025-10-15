@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Begüm & Kaan — Davet</title>
+
+<!-- Fraunces + Great Vibes -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,700&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<style>
+  :root{
+    /* Pastel palet */
+    --paper:#fbfaf6; --ink:#3a342f; --muted:#7d746d; --rule:#a8b4a6; --gold:#b8a378;
+    --max:820px;
+
+    /* 🔻 BURAYA KENDİ PNG URL'LERİNİ KOY (Wix doğrudan resim linki) */
+    /* Örn:
+       --bouquet-top: url('https://static.wixstatic.com/media/....png');
+       --bouquet-bottom: url('https://static.wixstatic.com/media/....png');
+    */
+    --bouquet-top: url('PUT-YOUR-TOP-BOUQUET-URL.png');       /* 1. görsel (üst, şeffaf PNG) */
+    --bouquet-bottom: url('PUT-YOUR-BOTTOM-DIVIDER-URL.png');  /* 2. görsel (alt divider, şeffaf PNG) */
+  }
+
+  html,body{height:100%;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(900px 540px at 12% -10%, rgba(255,255,255,.9), transparent 70%),
+      radial-gradient(1000px 620px at 100% 110%, rgba(255,255,255,.85), transparent 70%),
+      linear-gradient(180deg,#fffefb, var(--paper));
+    color:var(--ink);
+    font-family:"Fraunces", serif;
+  }
+  /* kâğıt greni */
+  body:before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:-1;
+    background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160"><filter id="n"><feTurbulence baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0 0 0 0 .03 .06 .08 .06 .03 0"/></feComponentTransfer><feGaussianBlur stdDeviation="0.2"/></filter><rect width="100%" height="100%" filter="url(%23n)" opacity="0.35"/></svg>');
+    opacity:.25;
+  }
+
+  .wrap{display:flex; justify-content:center; padding:28px 16px 72px;}
+  .card{
+    width:100%; max-width:var(--max);
+    background:#fffefb; border-radius:18px; padding:34px 28px;
+    box-shadow:0 20px 70px rgba(0,0,0,.06);
+    border:1px solid rgba(184,163,120,.22);
+    position:relative; overflow:hidden;
+  }
+  .card:before{content:""; position:absolute; inset:12px; border-radius:12px; border:1px solid rgba(184,163,120,.28); pointer-events:none;}
+
+  /* 🌸 Çiçekler: üstte tek buket + altta divider */
+  .flowers{position:absolute; inset:0; pointer-events:none;}
+  .top-center{
+    position:absolute; top:-30px; left:50%; transform:translateX(-50%);
+    width:min(780px, 92%); height:240px;
+    background:var(--bouquet-top) no-repeat center/contain; opacity:.98;
+  }
+  .bottom-divider{
+    position:absolute; left:24px; right:24px; bottom:-12px; height:140px;
+    background:var(--bouquet-bottom) no-repeat center bottom/contain; opacity:.98;
+  }
+  @media (max-width:480px){
+    .top-center{ height:180px; top:-18px; }
+    .bottom-divider{ height:110px; }
+  }
+
+  /* KART YÜZÜ */
+  header{max-width:640px; margin:0 auto; text-align:center; position:relative; z-index:1;}
+  .names .big{display:block; font-size:clamp(38px,6.5vw,72px); font-weight:600; letter-spacing:3px;}
+  .and{display:flex; align-items:center; justify-content:center; gap:18px; margin:6px auto 4px;}
+  .and .rule{width:70px; height:1px; background:var(--rule); opacity:.7;}
+  .and .txt{font-family:"Great Vibes", cursive; font-size:clamp(20px,3.6vw,28px); color:var(--ink);}
+  .sub{margin-top:10px; color:var(--muted); font-style:italic; font-size:clamp(14px,2.6vw,16px);}
+
+  /* Geri sayım */
+  .countdown{display:flex; gap:12px; justify-content:center; margin:16px 0 4px;}
+  .cd-box{min-width:70px; text-align:center; background:#fff; border:1px solid rgba(184,163,120,.28);
+    border-radius:14px; padding:10px 8px; box-shadow:0 6px 18px rgba(0,0,0,.04);}
+  .cd-num{font-size:clamp(24px,4.5vw,34px); font-weight:800; letter-spacing:1px;}
+  .cd-lbl{color:var(--muted); font-size:12px; letter-spacing:1px; text-transform:uppercase;}
+
+  .date-row{margin:22px auto 4px; max-width:640px; display:grid; grid-template-columns:1fr auto 1fr; gap:16px; align-items:center;}
+  .pill{border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); padding:6px 8px; letter-spacing:3px; text-transform:uppercase; color:var(--muted); font-size:14px; text-align:center;}
+  .day{text-align:center; padding:0 16px;}
+  .day .num{font-size:clamp(52px,9vw,76px); line-height:1; font-weight:700; letter-spacing:2px;}
+  .month{letter-spacing:4px; text-transform:uppercase; color:var(--muted); margin-top:4px;}
+
+  .venue{margin:16px auto 2px; letter-spacing:3px; text-transform:uppercase; text-align:center;}
+  .addr{text-align:center; letter-spacing:1.5px; color:var(--muted);}
+
+  /* Bölümler */
+  section{max-width:720px; margin:28px auto 0; padding:0; background:transparent; border:0;}
+  .section-card{background:#fff; border-radius:14px; padding:18px 18px 20px; border:1px solid rgba(184,163,120,.22);}
+  .sec-title{text-align:center; text-transform:uppercase; letter-spacing:2px; font-weight:800; margin:0 0 12px 0;}
+  .rules{display:flex; align-items:center; justify-content:center; gap:10px; margin:6px 0 16px 0;}
+  .rules .r{height:1px; width:68px; background:var(--rule); opacity:.55;}
+
+  /* LCV */
+  #rsvp .form{display:grid; gap:12px; max-width:520px; margin:0 auto;}
+  #rsvp label{font-weight:600;}
+  input[type="text"]{border:1px solid rgba(184,163,120,.45); border-radius:12px; padding:12px 14px; background:#fffdf8; font-size:16px;}
+  .choices{display:flex; gap:10px; flex-wrap:wrap; justify-content:center;}
+  .chip{display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:22px; border:1px solid rgba(184,163,120,.6); background:linear-gradient(#fffdf9,#f6efdf);}
+  .submit{cursor:pointer; border:1px solid rgba(184,163,120,.7); border-radius:999px; padding:12px 18px; background:linear-gradient(#fffdf9,#efe4d1); font-weight:700; letter-spacing:.4px; color:#3a331f; text-decoration:none; box-shadow:0 6px 18px rgba(0,0,0,.06); transition:.18s transform ease,.18s box-shadow ease,.18s background ease;}
+  .submit:hover{transform:translateY(-1px); box-shadow:0 10px 22px rgba(0,0,0,.09);}
+  .ok{display:none; text-align:center; margin-top:10px; color:#215a21; background:#f1f7f1; border:1px solid rgba(134,170,134,.45); border-radius:10px; padding:10px;}
+
+  /* Akış */
+  .timeline{position:relative; max-width:520px; margin:0 auto;}
+  .timeline:before{content:""; position:absolute; left:26px; top:0; bottom:0; width:2px; background:linear-gradient(var(--rule), transparent); opacity:.45;}
+  .item{position:relative; padding-left:72px; margin:18px 0;}
+  .ico{position:absolute; left:12px; top:0; width:32px; height:32px; display:grid; place-items:center; border-radius:50%; border:1px solid var(--rule); background:#fff; box-shadow:0 2px 8px rgba(0,0,0,.04);}
+  .ico svg{width:18px; height:18px; display:block;}
+  .time{font-weight:700;}
+  .desc{color:var(--muted);}
+
+  /* Detaylar */
+  .grid{display:grid; gap:10px;}
+  .row{padding:10px 12px; border:1px solid rgba(184,163,120,.22); border-radius:12px; background:#fff;}
+  .btns{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:14px;}
+  .btn{border:1px solid rgba(184,163,120,.70); background:linear-gradient(#fffdf9,#efe4d1); padding:12px 18px; border-radius:999px; color:#3a331f; text-decoration:none; font-weight:700; letter-spacing:.4px; box-shadow:0 6px 18px rgba(0,0,0,.06); transition:.18s transform ease,.18s box-shadow ease,.18s background ease;}
+  .btn:hover{transform:translateY(-1px); box-shadow:0 10px 22px rgba(0,0,0,.09);}
+  .btn-outline{background:#fff; border:1px solid rgba(184,163,120,.65); box-shadow:none;}
+  .btn-outline:hover{background:#fffdf7;}
+  .map{height:320px; border-radius:12px; overflow:hidden; border:1px solid rgba(184,163,120,.28); margin-top:12px;}
+  .map iframe{width:100%; height:100%; border:0;}
+
+  footer{text-align:center; margin:18px auto 0; color:#7a6f69; font-size:13px;}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <!-- Çiçekler -->
+      <div class="flowers" aria-hidden="true">
+        <div class="top-center"></div>
+        <div class="bottom-divider"></div>
+      </div>
+
+      <!-- Kart yüzü -->
+      <header>
+        <div class="names">
+          <span class="big">BEGÜM</span>
+          <div class="and"><span class="rule"></span><span class="txt">ve</span><span class="rule"></span></div>
+          <span class="big">KAAN</span>
+        </div>
+        <div class="sub">En Mutlu Günümüze Davetlisiniz</div>
+
+        <!-- Geri sayım -->
+        <div class="countdown" id="cd">
+          <div class="cd-box"><div class="cd-num" id="d">00</div><div class="cd-lbl">Gün</div></div>
+          <div class="cd-box"><div class="cd-num" id="h">00</div><div class="cd-lbl">Saat</div></div>
+          <div class="cd-box"><div class="cd-num" id="m">00</div><div class="cd-lbl">Dakika</div></div>
+          <div class="cd-box"><div class="cd-num" id="s">00</div><div class="cd-lbl">Saniye</div></div>
+        </div>
+
+        <div class="date-row">
+          <div class="pill">Cumartesi</div>
+          <div class="day">
+            <div class="num">16</div>
+            <div class="month">Mayıs</div>
+          </div>
+          <div class="pill">2026</div>
+        </div>
+
+        <div class="venue">Sponsa Garden</div>
+        <div class="addr">Kapadokya Caddesi No:28/A, 34829 Beykoz / İstanbul</div>
+      </header>
+
+      <!-- 1) LCV -->
+      <section id="rsvp">
+        <div class="section-card">
+          <h3 class="sec-title">Katılım Durumu</h3>
+          <div class="rules"><span class="r"></span><span class="r"></span></div>
+
+          <form class="form" onsubmit="return submitRSVP(event)">
+            <div class="choices">
+              <label class="chip"><input type="radio" name="join" value="Evet" required> Evet, katılacağım</label>
+              <label class="chip"><input type="radio" name="join" value="Hayır"> Hayır, katılamayacağım</label>
+            </div>
+            <label for="adsoyad">Ad Soyad</label>
+            <input id="adsoyad" type="text" placeholder="Adınız Soyadınız" required />
+            <button class="submit" type="submit">Gönder</button>
+            <div class="ok" id="okMsg">Teşekkürler! Birlikte kutlamak için sabırsızlanıyoruz.</div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 2) GECENİN AKIŞI -->
+      <section id="akis">
+        <div class="section-card">
+          <h3 class="sec-title">GECENİN AKIŞI</h3>
+          <div class="rules"><span class="r"></span><span class="r"></span></div>
+
+          <div class="timeline">
+            <div class="item">
+              <div class="ico" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#93a190"><path d="M6 20V4a2 2 0 0 1 2-2h6l4 4v14H6zM18 7h-3V4l3 3z"/><circle cx="10" cy="11" r="1.1"/></svg>
+              </div>
+              <div class="time">19:00</div>
+              <div class="desc">Kapı Açılışı &amp; Karşılama İçecekleri</div>
+            </div>
+            <div class="item">
+              <div class="ico" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#93a190"><path d="M12 7a7 7 0 1 0 7 7 7.008 7.008 0 0 0-7-7Zm0 12a5 5 0 1 1 5-5 5.006 5.006 0 0 1-5 5Z"/><path d="M10 3h4l1 2-3 2-3-2 1-2z"/></svg>
+              </div>
+              <div class="time">20:30</div>
+              <div class="desc">Nikâh Töreni</div>
+            </div>
+            <div class="item">
+              <div class="ico" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#93a190"><path d="M7 2a1 1 0 0 0-1 1v7h2V3a1 1 0 0 0-1-1zM4 3a1 1 0 0 0-2 0v7h2V3zm6 0a1 1 0 0 0-2 0v7h2V3zM14 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12z"/></svg>
+              </div>
+              <div class="time">21:30</div>
+              <div class="desc">Akşam Yemeği &amp; Kutlama</div>
+            </div>
+            <div class="item">
+              <div class="ico" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#93a190"><path d="M12 3v10.55A4 4 0 1 1 10 9V5l10-2v6.55A4 4 0 1 1 18 9V3z"/></svg>
+              </div>
+              <div class="time">23:00</div>
+              <div class="desc">After Party</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3) DETAYLAR -->
+      <section id="detaylar">
+        <div class="section-card">
+          <h3 class="sec-title">DETAYLAR</h3>
+          <div class="rules"><span class="r"></span><span class="r"></span></div>
+
+          <div class="grid">
+            <div class="row"><strong>Tarih:</strong> 16 Mayıs 2026, Cumartesi</div>
+            <div class="row"><strong>Saat:</strong> 19:00</div>
+            <div class="row"><strong>Mekan:</strong> Sponsa Garden</div>
+            <div class="row"><strong>Adres:</strong> Kapadokya Caddesi No:28/A, 34829 Beykoz / İstanbul</div>
+          </div>
+
+          <div class="btns">
+            <a class="btn" id="calendarBtn" href="#" target="_blank" rel="noopener">Takvime Ekle</a>
+            <a class="btn btn-outline" href="https://www.google.com/maps/dir//Sponsa+Garden,+Bozhane,+Kapadokya+Caddesi,+Beykoz%2F%C4%B0stanbul/@41.1419621,29.1851404,12z/data=!4m8!4m7!1m0!1m5!1m1!1s0x409fd99d58d14ce7:0x7bfba1cba1dee677!2m2!1d29.267488!2d41.1419748?entry=ttu" target="_blank" rel="noopener">Yol Tarifi Al</a>
+          </div>
+
+          <div class="map"><iframe id="mapFrame" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        </div>
+      </section>
+
+      <footer>Begüm & Kaan • 16 Mayıs 2026</footer>
+    </div>
+  </div>
+
+<script>
+const DATA = {
+  dateISO: "2026-05-16T19:00:00+03:00",
+  calendar: {
+    title: "Begüm & Kaan — Düğün",
+    start: "20260516T160000Z",
+    end:   "20260516T210000Z",
+    details: "Bekleriz 💍",
+    location: "Bozhane, Kapadokya Caddesi No:28/A, 34829 Beykoz/İstanbul"
+  },
+  mapsQuery: "Bozhane Kapadokya Caddesi No:28/A, 34829 Beykoz/İstanbul"
+};
+
+/* Calendar link */
+const c=DATA.calendar;
+document.getElementById('calendarBtn').href =
+  `https://www.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(c.title)}&dates=${c.start}%2F${c.end}&details=${encodeURIComponent(c.details)}&location=${encodeURIComponent(c.location)}`;
+
+/* Google Maps embed */
+document.getElementById('mapFrame').src =
+  `https://www.google.com/maps?q=${encodeURIComponent(DATA.mapsQuery)}&output=embed`;
+
+/* RSVP (localStorage — demo amaçlı; gerçek kayıt için Formspree/Web3Forms/Sheets bağlayabilirim) */
+function submitRSVP(e){
+  e.preventDefault();
+  const name=document.getElementById('adsoyad').value.trim();
+  const join=document.querySelector('input[name="join"]:checked')?.value;
+  if(!name||!join) return false;
+  const key='rsvp_list';
+  const list=JSON.parse(localStorage.getItem(key)||'[]');
+  list.push({name,join,at:new Date().toISOString()});
+  localStorage.setItem(key, JSON.stringify(list));
+  document.getElementById('okMsg').style.display='block';
+  e.target.reset();
+  return false;
+}
+
+/* COUNTDOWN */
+(function(){
+  const target = new Date(DATA.dateISO).getTime();
+  const D=document; const g=id=>D.getElementById(id);
+  function tick(){
+    const t = target - Date.now();
+    if(t<=0){ D.getElementById('cd')?.remove(); return; }
+    const sec = Math.floor(t/1000);
+    const d = Math.floor(sec/86400);
+    const h = Math.floor((sec%86400)/3600);
+    const m = Math.floor((sec%3600)/60);
+    const s = sec%60;
+    g('d').textContent = String(d).padStart(2,'0');
+    g('h').textContent = String(h).padStart(2,'0');
+    g('m').textContent = String(m).padStart(2,'0');
+    g('s').textContent = String(s).padStart(2,'0');
+  }
+  tick(); setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>
